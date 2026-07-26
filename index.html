@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SightQuest</title>
+    <meta
+      name="description"
+      content="SightQuest is a playful English learning adventure for children aged 5-8."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-orb orb-c"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SightQuest</p>
+          <h1>AI English Adventure</h1>
+        </div>
+        <div class="progress-pill" id="progress-pill">0 stars</div>
+      </header>
+
+      <main class="screen" id="setup-screen">
+        <section class="hero-card hero-copy">
+          <p class="badge">MVP</p>
+          <h2>Upload a sight-word list and turn it into a quick story game.</h2>
+          <p>
+            Parents confirm the words, kids play three short mini-games, and the
+            session ends with a simple progress report.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <strong>5-8 minutes</strong>
+              <span>session length</span>
+            </div>
+            <div>
+              <strong>3 mini-games</strong>
+              <span>one playful mission</span>
+            </div>
+            <div>
+              <strong>Safe feedback</strong>
+              <span>no harsh failure states</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="setup-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Parent details</h3>
+              <p>Quick demo sign-in for the web MVP.</p>
+            </div>
+            <div class="field-grid">
+              <label>
+                Parent name
+                <input id="parent-name" type="text" placeholder="Alex" value="Alex" />
+              </label>
+              <label>
+                Child name
+                <input id="child-name" type="text" placeholder="Mia" value="Mia" />
+              </label>
+            </div>
+            <label class="field-block">
+              Session goal
+              <select id="session-length">
+                <option value="5">5 words</option>
+                <option value="6" selected>6 words</option>
+                <option value="8">8 words</option>
+              </select>
+            </label>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Choose a theme</h3>
+              <p>The game story changes, but the learning loop stays the same.</p>
+            </div>
+            <div class="theme-grid" id="theme-grid"></div>
+          </article>
+        </section>
+
+        <section class="setup-grid setup-grid-upload">
+          <article class="panel upload-panel">
+            <div class="panel-head">
+              <h3>Upload sight words</h3>
+              <p>Use a photo of a word list or drop in a file.</p>
+            </div>
+            <label class="upload-dropzone" id="upload-dropzone">
+              <input id="word-image" type="file" accept="image/*" />
+              <span class="upload-icon">✦</span>
+              <strong>Choose a photo</strong>
+              <span>PNG, JPG, or HEIC if your browser supports it</span>
+            </label>
+            <div class="upload-actions">
+              <button class="secondary-button" id="sample-ocr-button" type="button">Use sample words</button>
+              <button class="secondary-button" id="extract-button" type="button">Extract words</button>
+            </div>
+            <div class="image-preview-wrap">
+              <img id="image-preview" alt="Uploaded word list preview" />
+            </div>
+            <p class="status-text" id="ocr-status">No upload yet. Add a photo or paste words manually.</p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Confirm words</h3>
+              <p>Edit the extracted list before starting the game.</p>
+            </div>
+            <textarea id="word-editor" rows="8" spellcheck="false">after, could, every, from, once, round, their, were</textarea>
+            <div class="chip-row" id="word-chips"></div>
+          </article>
+        </section>
+
+        <div class="setup-actions">
+          <button class="primary-button" id="start-button" type="button">Start adventure</button>
+        </div>
+      </main>
+
+      <main class="screen hidden" id="game-screen">
+        <section class="story-banner">
+          <div>
+            <p class="badge" id="story-theme-label">Story</p>
+            <h2 id="story-title">Adventure</h2>
+            <p id="story-summary"></p>
+          </div>
+          <div class="score-card">
+            <div>
+              <strong id="star-count">0</strong>
+              <span>stars</span>
+            </div>
+            <div>
+              <strong id="round-count">1 / 3</strong>
+              <span>mini-games</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-layout">
+          <article class="panel character-panel">
+            <div class="character-stage" id="character-stage">
+              <div class="character-shadow"></div>
+              <div class="character-avatar" id="character-avatar"></div>
+            </div>
+            <div class="bubble" id="speech-bubble"></div>
+            <button class="secondary-button small-button" id="repeat-voice-button" type="button">Hear again</button>
+          </article>
+
+          <article class="panel play-panel">
+            <div class="panel-head">
+              <h3 id="game-name"></h3>
+              <p id="game-instructions"></p>
+            </div>
+            <div id="game-area"></div>
+          </article>
+        </section>
+      </main>
+
+      <main class="screen hidden" id="summary-screen">
+        <section class="hero-card summary-card">
+          <p class="badge">Mission complete</p>
+          <h2 id="summary-title">Great work!</h2>
+          <p id="summary-copy"></p>
+          <div class="summary-stats">
+            <div>
+              <strong id="summary-stars">0</strong>
+              <span>stars earned</span>
+            </div>
+            <div>
+              <strong id="summary-mastered">0</strong>
+              <span>words practiced</span>
+            </div>
+            <div>
+              <strong id="summary-tricky">0</strong>
+              <span>tricky words to replay</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel report-panel">
+          <div class="panel-head">
+            <h3>Progress report</h3>
+            <p>Saved locally in this browser for the MVP demo.</p>
+          </div>
+          <div class="report-grid" id="report-grid"></div>
+          <div class="chip-row" id="tricky-word-chips"></div>
+          <div class="summary-actions">
+            <button class="primary-button" id="replay-button" type="button">Replay tricky words</button>
+            <button class="secondary-button" id="restart-button" type="button">Start new mission</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
