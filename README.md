@@ -7,7 +7,8 @@ This repository contains a browser-first MVP for **SightQuest**, a playful Engli
 - Adult setup flow with parent and child name inputs
 - Photo upload with OCR-assisted word extraction
 - Manual word confirmation and theme selection
-- Three mini-games:
+- A fixed 10-word mission where each uploaded word is learned during play
+- Three mini-games cycled across the 10 rounds:
   - Ice Word Jump
   - Feed the Word Monster
   - Silly Sentence Builder

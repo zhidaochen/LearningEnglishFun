@@ -16,6 +16,7 @@ const defaultWords = [
   "two",
   "what",
 ];
+const REQUIRED_WORD_COUNT = 10;
 
 const themes = {
   penguin: {
@@ -79,9 +80,9 @@ const state = {
   parentName: "Alex",
   childName: "Mia",
   themeId: "penguin",
-  sessionLength: 6,
+  sessionLength: REQUIRED_WORD_COUNT,
   extractedText: "",
-  confirmedWords: [...defaultWords.slice(0, 8)],
+  confirmedWords: [...defaultWords.slice(0, REQUIRED_WORD_COUNT)],
   sessionWords: [],
   games: [],
   currentGameIndex: 0,
@@ -302,16 +303,12 @@ function createChoiceSet(targetWord, sourceWords, count = 4) {
 }
 
 function pickWordsForSession(words, sessionLength) {
-  const source = uniqueWords([...words, ...defaultWords]);
-  while (source.length < sessionLength) {
-    source.push(defaultWords[source.length % defaultWords.length]);
-  }
-  return source.slice(0, sessionLength);
+  return uniqueWords(words).slice(0, sessionLength);
 }
 
 function buildMiniGames(sessionWords) {
-  return gameTemplates.map((template, index) => {
-    const targetWord = sessionWords[index % sessionWords.length];
+  return sessionWords.map((targetWord, index) => {
+    const template = gameTemplates[index % gameTemplates.length];
     return template.builder(targetWord, sessionWords, template);
   });
 }
@@ -551,10 +548,16 @@ function renderGame(gameState = {}) {
 
 function startAdventure(useWrongWords = false) {
   const rawWords = parseWordInput(elements.wordEditor.value);
-  state.confirmedWords = rawWords.length ? rawWords : [...defaultWords.slice(0, 8)];
+  state.confirmedWords = rawWords.length ? uniqueWords(rawWords).slice(0, REQUIRED_WORD_COUNT) : [...defaultWords.slice(0, REQUIRED_WORD_COUNT)];
+  if (state.confirmedWords.length < REQUIRED_WORD_COUNT) {
+    setStatus(`Please confirm all ${REQUIRED_WORD_COUNT} words before starting.`);
+    showToast(`Need ${REQUIRED_WORD_COUNT} words.`);
+    renderSetupReport();
+    return;
+  }
   state.parentName = elements.parentName.value.trim() || "Alex";
   state.childName = elements.childName.value.trim() || "Mia";
-  state.sessionLength = Number(elements.sessionLength.value) || 6;
+  state.sessionLength = REQUIRED_WORD_COUNT;
   state.sessionWords = pickWordsForSession(
     useWrongWords ? [...state.wrongWords] : state.confirmedWords,
     state.sessionLength,
@@ -674,7 +677,7 @@ async function handleImageUpload(file) {
 }
 
 function useSampleWords() {
-  const sample = ["after", "could", "every", "from", "once", "round", "their", "were"];
+  const sample = ["after", "could", "every", "from", "once", "round", "their", "were", "ask", "because"];
   elements.wordEditor.value = sample.join(", ");
   state.confirmedWords = sample;
   renderSetupReport();
@@ -732,7 +735,9 @@ function bindEvents() {
 function hydrateSetupDefaults() {
   elements.parentName.value = state.parentName;
   elements.childName.value = state.childName;
-  elements.sessionLength.value = String(state.sessionLength);
+  if (elements.sessionLength) {
+    elements.sessionLength.value = String(state.sessionLength);
+  }
   elements.wordEditor.value = state.confirmedWords.join(", ");
   renderThemeOptions();
   renderSetupReport();

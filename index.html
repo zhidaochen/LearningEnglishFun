@@ -33,19 +33,19 @@
       <main class="screen" id="setup-screen">
         <section class="hero-card hero-copy">
           <p class="badge">MVP</p>
-          <h2>Upload a sight-word list and turn it into a quick story game.</h2>
+          <h2>Upload 10 sight words and turn them into one complete story game.</h2>
           <p>
-            Parents confirm the words, kids play three short mini-games, and the
+            Parents confirm the words, kids play a 10-round mission, and the
             session ends with a simple progress report.
           </p>
           <div class="hero-stats">
             <div>
-              <strong>5-8 minutes</strong>
-              <span>session length</span>
+              <strong>10 words</strong>
+              <span>one mission</span>
             </div>
             <div>
               <strong>3 mini-games</strong>
-              <span>one playful mission</span>
+              <span>cycled across 10 rounds</span>
             </div>
             <div>
               <strong>Safe feedback</strong>
@@ -70,14 +70,10 @@
                 <input id="child-name" type="text" placeholder="Mia" value="Mia" />
               </label>
             </div>
-            <label class="field-block">
+            <div class="field-block fixed-goal">
               Session goal
-              <select id="session-length">
-                <option value="5">5 words</option>
-                <option value="6" selected>6 words</option>
-                <option value="8">8 words</option>
-              </select>
-            </label>
+              <strong>10 words to learn</strong>
+            </div>
           </article>
 
           <article class="panel">
@@ -116,7 +112,7 @@
               <h3>Confirm words</h3>
               <p>Edit the extracted list before starting the game.</p>
             </div>
-            <textarea id="word-editor" rows="8" spellcheck="false">after, could, every, from, once, round, their, were</textarea>
+            <textarea id="word-editor" rows="8" spellcheck="false">after, could, every, from, once, round, their, were, ask, because</textarea>
             <div class="chip-row" id="word-chips"></div>
           </article>
         </section>
@@ -139,8 +135,8 @@
               <span>stars</span>
             </div>
             <div>
-              <strong id="round-count">1 / 3</strong>
-              <span>mini-games</span>
+              <strong id="round-count">1 / 10</strong>
+              <span>rounds</span>
             </div>
           </div>
         </section>
